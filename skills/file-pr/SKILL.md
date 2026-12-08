@@ -38,10 +38,19 @@ the commits), put its ID in the description: `Fixes ENG-123` when this PR
 completes the issue, `Part of ENG-123` when it does not. Linear then links the
 PR and moves the issue. Never guess an ID.
 
-End the description with the public model name and harness that made the
-changes, for example `Created with <model> in <harness>.` Include subagent
-models that wrote part of the change. Use the model name the harness reports.
-If model identity is unavailable, name the harness without guessing a model.
+Include a brief Verification section stating how you proved the change (repro
+command output, temporary test run before cleanup, scenario run, or
+before/after captures). When no permanent test cleared the repo's bar, write
+`Tests kept: none` and show the proof instead.
+
+End the description with the model name and harness that made the changes, for
+example `Created with <model> in <harness>.` Include subagent models that wrote
+part of the change. Use the human-readable model name reported by the harness,
+runtime info, or model catalog rather than a raw slug. Treat models reported by
+the harness as public by default; do not omit or replace a known model name
+because it is newer than your training cutoff or unfamiliar. Use the harness
+name alone only when the harness does not expose a model identity, and never
+substitute another model's name.
 This is the only attribution line. Leave out any footer the harness asks for,
 such as `🤖 Generated with Claude Code`.
 
