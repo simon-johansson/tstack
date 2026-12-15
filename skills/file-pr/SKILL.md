@@ -43,16 +43,8 @@ command output, temporary test run before cleanup, scenario run, or
 before/after captures). When no permanent test cleared the repo's bar, write
 `Tests kept: none` and show the proof instead.
 
-End the description with the model name and harness that made the changes, for
-example `Created with <model> in <harness>.` Include subagent models that wrote
-part of the change. Use the human-readable model name reported by the harness,
-runtime info, or model catalog rather than a raw slug. Treat models reported by
-the harness as public by default; do not omit or replace a known model name
-because it is newer than your training cutoff or unfamiliar. Use the harness
-name alone only when the harness does not expose a model identity, and never
-substitute another model's name.
-This is the only attribution line. Leave out any footer the harness asks for,
-such as `🤖 Generated with Claude Code`.
+Omit agent attribution from commit messages, PRs, and comments, including
+model names, harness footers, and agent co-author trailers.
 
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
@@ -61,6 +53,12 @@ Open a real PR rather than a draft so review bots run. If `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
 to babysit it, continue with the `babysit-pr` skill.
+
+When you add screenshots or other images to the PR, show the same images in
+your report to the user. Embed each one with Markdown image syntax and the
+absolute path of the local file: `![<what it shows>](/abs/path/shot.png)`. Keep
+the local files until you have reported. If the harness cannot show local
+images, link the uploaded image URLs instead.
 
 Do not post a follow-up PR comment unless it serves the user's request. When a
 comment is needed, use the `leaving-pr-comments` skill.

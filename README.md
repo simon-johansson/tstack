@@ -9,9 +9,9 @@ not.
 
 | Skill | Say | What it does |
 |---|---|---|
-| `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
-| `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
-| `council` | "council" | Gets review from three models from at least two providers, and loops until they agree. |
+| `full-send` | "full send" | Proves the change, opens the PR, babysits it, and merges it. Switches to `full-stop` for `encoredev` targets. |
+| `full-stop` | "full stop" | Prepares a PR for you to merge and marks it as draft on pushback. |
+| `council` | "council" or "council 9" | Reviews with three providers or the models you name until satisfied or the requested score is reached. Gemini requires an explicit request. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
@@ -22,8 +22,9 @@ not.
 
 Some skills call others. Install the ones they need too:
 
-- `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
-- `full-stop` uses `full-send`.
+- `full-send` and `full-stop` use `file-pr` for PR details and `babysit-pr` for
+  checks and reviews. Request `sol-loop` separately for a second opinion.
+- `full-send` also needs `full-stop` for `encoredev` repositories.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 
