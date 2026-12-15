@@ -25,7 +25,8 @@ Omit agent attribution from commits, PRs, and comments.
    smallest change that solves the goal.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
-   they clear the repo's testing bar.
+   they clear the repo's testing bar. Sol review is opt-in. If requested,
+   follow `sol-loop` before filing, including its Aikido rules for existing PRs.
 3. **Open the PR:** Rebase onto the latest default branch and open a non-draft
    PR with a short problem/fix summary and a Verification note. Follow
    `file-pr` for Linear links, attribution rules, and screenshot reporting.
@@ -36,7 +37,23 @@ Omit agent attribution from commits, PRs, and comments.
 5. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
    with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
    required checks are green, required approvals are present, and bot and
-   human requests are resolved. Stop watching and hand off.
+   human requests are resolved. Verify the final diff. Where Aikido runs,
+   check its review of the final head. Elsewhere, if Sol was requested,
+   recheck behavior changes and meaningful conflict fixes with Sol before
+   handoff. Stop watching and hand off.
+
+## Tests
+
+- Keep a regression test for user-visible logic that no other check covers,
+  such as saved state, selectors, permissions, ranking, or geometry. Prefer
+  testing the function or hook directly. Verify it fails without the fix.
+- Prove copy, markup, styling, and layout changes in the running app. Skip
+  new tests for those changes and for cases already covered by types or lint.
+- If a test only pins deliberately changed copy or markup, assert the user
+  outcome instead. Delete it if it covered nothing else. Explain it in the PR.
+- If a test fails in the local suite but passes alone, rerun it alone once.
+  If it passes again, name it as a possible flake and move on. For CI
+  failures, follow `babysit-pr` even if an isolated run passes.
 
 ## WIP on pushback
 

@@ -19,8 +19,15 @@ model. One reviewer at a time; it must not start subagents.
 
 ## Budget
 
-- Up to 3 rounds (up to 5 for security, auth, permissions, data loss, or
-  concurrency, or if the user asks).
+Check the target repo's current or recently merged PRs for an
+`Aikido Security: Deep Review` check. If coverage is absent or unknown, use
+the normal budget.
+
+- **Normal:** Up to 3 rounds (up to 5 for security, auth, permissions, data
+  loss, or concurrency, or if the user asks).
+- **Aikido:** Run one focused round. Run a second only if a blocker fix
+  changed behavior beyond the lines the reviewer flagged. Aikido reviews
+  subsequent pushes.
 - Stop early if a round only has nits, or if your edits are only docs,
   comments, formatting, or deleting redundant tests.
 
@@ -31,7 +38,23 @@ ask if they overlap). Find the base commit (`git merge-base HEAD
 origin/<base-branch>` after `git fetch origin`, or `HEAD` for uncommitted work
 only). Run the relevant checks before sending for review.
 
+When `full-send` or `full-stop` calls for Sol on an Aikido-covered repo:
+
+- On an existing PR, scope review to new work since the pre-edit PR head.
+  Prove CI and review fixes directly and let Aikido re-review the push.
+- If the user left the need for Sol to your judgment, skip it below about
+  100 changed lines (`git diff --shortstat <base>`) unless the change touches
+  auth, permissions, secrets, data loss, or concurrency. Report any skip.
+  Always honor an explicit request to review a specific diff.
+
 ## 2. Review brief
+
+For the Aikido budget, add this focus to the first-round brief:
+
+> Aikido reviews the PR after you. Focus on mismatches with intent or scope,
+> broken callers, build, type, lint or test failures, tests that miss the
+> change, and docs or prompts that disagree with behavior. Flag UI or edge
+> cases only when they break the intended use.
 
 Send this brief in round 1:
 
@@ -70,8 +93,9 @@ from review changes, stop immediately and check with the user before doing more.
 
 ## 4. Follow-up rounds
 
-Run another round only if a blocker or `should` is still open, or if behavior
-code changed after the last review.
+Stay within the selected budget, including the narrower Aikido rule for a
+second round. Run another round only if a blocker or `should` is still open
+or behavior changed after the last review.
 
 Send a fresh review task (or follow up the saved subagent) with the original
 brief, what you fixed or disputed (with evidence), and the diff since the last

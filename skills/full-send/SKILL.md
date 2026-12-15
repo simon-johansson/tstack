@@ -31,7 +31,8 @@ Omit agent attribution from commits, PRs, and comments.
    smallest change that solves the goal.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
-   they clear the repo's testing bar.
+   they clear the repo's testing bar. Sol review is opt-in. If requested,
+   follow `sol-loop` before filing, including its Aikido rules for existing PRs.
 3. **Open the PR:** Rebase onto the latest default branch and open a non-draft
    PR with a short problem/fix summary and a Verification note. Follow
    `file-pr` for Linear links, attribution rules, and screenshot reporting.
