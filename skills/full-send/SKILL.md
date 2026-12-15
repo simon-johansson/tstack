@@ -56,7 +56,7 @@ one appears.
    smallest change that works. Fix the case that happened, not every case
    that could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to verify changes.
+3. **Get feedback.** Use the `sol-loop` skill, sized as in "Sol review".
 4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
    branch first. Include a brief Verification note showing how you proved the
    change (`Tests kept: none` is fine when no permanent test cleared the bar).
@@ -71,6 +71,33 @@ pending, the work stops, because nobody will prompt you again. Wait with the
 watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
 Code that is `watch_pull_request`. If you stop before the merge, call
 `unwatch_pull_request` first.
+
+## Sol review
+
+Sol and Aikido overlap. Both find correctness bugs in the diff, and Aikido
+reviews the PR and every push within minutes. So where Aikido runs, Sol is a
+short pre-PR check for what Aikido misses.
+
+Aikido covers the repo when a recent PR has an `Aikido Security: Deep Review`
+check run:
+
+```bash
+sha=$(gh pr list --state merged -L 1 --json headRefOid --jq '.[0].headRefOid')
+gh api "repos/{owner}/{repo}/commits/$sha/check-runs" \
+  --jq '[.check_runs[].name] | any(test("Aikido.*Deep Review"))'
+```
+
+- **No Aikido:** run sol-loop with its normal budget.
+- **Aikido covers the repo:**
+  - Skip Sol when the change is under about 100 changed lines
+    (`git diff --shortstat <base>`), unless it touches auth, permissions,
+    secrets, data loss, or concurrency. Say so in the report.
+  - Otherwise run sol-loop with its Aikido budget: one round, focused brief.
+  - Never start Sol over a PR that is already open. If this request adds new
+    code to an open PR, apply the size rule to the new code alone, with the
+    PR head from before your edits as the base.
+  - Fixes for Aikido, CI, or other review findings get proof, not Sol.
+    Aikido re-reviews the push.
 
 ## Proof
 

@@ -19,6 +19,9 @@ of scope creep and don't be scared to push back.
 - Extend to 5 only for security, permissions, auth, data loss, or
   state/concurrency, while a blocker or should stays open with evidence. Or when
   the user asks.
+- Aikido budget (the caller says Aikido reviews the PR): 1 round, with the
+  Aikido focus line in the brief. Run round 2 only if a blocker fix changed
+  behavior beyond the lines Sol named. Aikido's PR review is the next round.
 - Stop early if a round returns only nits. Declined nits, comment/doc/format-only
   fixes, and deleting or trimming low-value tests need no new round.
 - One reviewer only. Sol must not start subagents or reviewers.
@@ -75,6 +78,11 @@ polish, or nits; ask for a test only when you name the realistic future
 regression and why existing checks miss it. Other paths, rare cases, small
 perf, extra compat: nits.
 blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
+[Aikido budget only] Aikido reviews the PR after you and covers UI states and
+edge cases. Focus on what it misses: mismatch with intent or scope, broken
+callers, build/type/lint/test failures, tests that do not prove the change,
+docs or prompts that do not match real behavior. Report other edge states
+only if they break the intended case.
 Reply:
 VERDICT: APPROVE or CHANGES
 S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
