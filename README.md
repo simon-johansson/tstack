@@ -13,6 +13,7 @@ not.
 | `full-stop` | "full stop" | Prepares a PR for you to merge and marks it as draft on pushback. |
 | `council` | "council" or "council 9" | Reviews with three providers or the models you name until satisfied or the requested score is reached. Gemini requires an explicit request. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
+| `astra-loop` | "astra loop" | Runs `sol-loop` with GPT Astra as the reviewer. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
@@ -23,7 +24,9 @@ not.
 Some skills call others. Install the ones they need too:
 
 - `full-send` and `full-stop` use `file-pr` for PR details and `babysit-pr` for
-  checks and reviews. Request `sol-loop` separately for a second opinion.
+  checks and reviews. For a second opinion, request `astra-loop` with
+  `full-stop` or `sol-loop` with `full-send`.
+- `astra-loop` uses `sol-loop`.
 - `full-send` also needs `full-stop` for `encoredev` repositories.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
@@ -40,9 +43,9 @@ cp -R tstack/skills/* ~/.codex/skills/    # Codex
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
-- `council` and `sol-loop` need subagents on other providers' models. T3 Code
-  does this with `delegate_task`. Otherwise you need a harness that can run
-  those models.
+- `council`, `sol-loop`, and `astra-loop` need subagents on other providers'
+  models. T3 Code does this with `delegate_task`. Otherwise you need a harness
+  that can run those models.
 
 ## Make them yours
 
